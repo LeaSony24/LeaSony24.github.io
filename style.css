@@ -60,3 +60,9 @@ footer{border-top:1px solid var(--line);padding:24px 0}
  .flow{flex-direction:column;gap:24px;align-items:flex-start}
  .flow li:not(:last-child)::after{content:"\2193";right:auto;left:16px;top:100%}
 }
+/* Compact hero */
+.hero{padding:36px 0 32px}
+.hero .badge{margin-bottom:12px}
+.hero h1{font-size:clamp(1.7rem,3.2vw,2.4rem);max-width:32ch;margin:.35em 0}
+.hero .lead{font-size:1.05rem;max-width:80ch}
+.hero .actions{margin:18px 0}
