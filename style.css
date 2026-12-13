@@ -1,0 +1,62 @@
+*{box-sizing:border-box}
+:root{--bg:#fff;--alt:#f4f7fb;--card:#fff;--text:#27344a;--muted:#5a6880;--head:#0b1f3f;--accent:#1d5fbf;--line:#dbe3ee;--btn:#0b1f3f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1424;--alt:#101c31;--card:#15233c;--text:#e6ecf5;--muted:#9fb0c8;--head:#fff;--accent:#7fb2ff;--line:#263a5c;--btn:#2f6fd6}}
+:root[data-theme=dark]{--bg:#0b1424;--alt:#101c31;--card:#15233c;--text:#e6ecf5;--muted:#9fb0c8;--head:#fff;--accent:#7fb2ff;--line:#263a5c;--btn:#2f6fd6}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:var(--accent)}
+h1,h2,h3{color:var(--head);line-height:1.25}
+h1{font-size:clamp(1.8rem,4.5vw,2.9rem);max-width:20ch;margin:.3em 0}
+h2{font-size:1.6rem;margin:0 0 .8em}
+h3{margin:0 0 .4em;font-size:1.12rem}
+h4{margin:1em 0 .3em;font-size:.82rem;color:var(--muted)}
+section{padding:56px 0}
+section.alt{background:var(--alt)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:64px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--head);text-decoration:none}
+nav{display:flex;gap:18px;align-items:center}
+nav a{color:var(--text);text-decoration:none;font-size:.93rem}
+nav a:hover{color:var(--accent)}
+button{font:inherit;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:4px 12px;cursor:pointer}
+#menu{display:none}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:var(--bg);padding:8px}
+.hero{padding:72px 0 56px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 14px;font-size:.88rem;margin:0 0 18px}
+.badge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#22a565;margin-right:8px}
+.role{color:var(--accent);font-weight:600;margin:0}
+.lead{font-size:1.12rem;max-width:62ch}
+.muted{color:var(--muted);font-size:.93rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.btn{border:1px solid var(--line);border-radius:8px;padding:9px 18px;text-decoration:none;font-weight:600;color:var(--head);overflow-wrap:anywhere}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px;margin-bottom:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card ul{padding-left:18px}.card ul.tags{padding:0}
+.placeholder{border-style:dashed}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tags li{font-size:.82rem;background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:2px 9px}
+.soft .tags li{background:none;border-style:dashed}
+.timeline{border-left:3px solid var(--accent);padding-left:22px}
+.projects{display:grid;gap:22px}
+.project-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.status{font-size:.8rem;font-weight:600;border-radius:99px;padding:2px 12px;border:1px solid;height:fit-content}
+.done{color:#1f9459}.wip{color:#b7791f}
+figure{margin:16px 0}figcaption{font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.flow{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 26px}
+.flow li{position:relative;border:1px solid var(--accent);border-radius:8px;padding:6px 12px;font-size:.88rem}
+.flow li:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;color:var(--accent)}
+summary{cursor:pointer;font-weight:600;color:var(--head)}
+footer{border-top:1px solid var(--line);padding:24px 0}
+@media (max-width:860px){
+ #menu{display:block}
+ nav{display:none;width:100%;flex-direction:column;align-items:flex-start;padding:8px 0 16px}
+ nav.open{display:flex}
+ section{padding:40px 0}
+ .flow{flex-direction:column;gap:24px;align-items:flex-start}
+ .flow li:not(:last-child)::after{content:"\2193";right:auto;left:16px;top:100%}
+}
